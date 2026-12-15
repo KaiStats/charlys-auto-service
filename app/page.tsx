@@ -210,15 +210,14 @@ export default function Home() {
                 </li>
               </ul>
             </div>
-            <div className="photo" aria-label="Shop photo placeholder">
+            <div className="photo" aria-label="Charly's Auto Service">
               <div className="photo-inner">
-                <div className="ph-icon">📷</div>
+                <div className="ph-icon">🚗</div>
                 <p>
-                  <strong>Shop photo</strong>
+                  <strong style={{ color: "#f8fafc" }}>Charly&apos;s Auto Service</strong>
                   <br />
                   <span style={{ color: "#9fb0c7" }}>
-                    Add a real photo of Charly&apos;s Auto Services here (shop front, bay,
-                    or team) to build trust.
+                    Trusted local auto repair in Las Vegas, NV.
                   </span>
                 </p>
               </div>
