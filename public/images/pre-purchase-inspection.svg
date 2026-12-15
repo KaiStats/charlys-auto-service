@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Pre-purchase auto inspection diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101a2b"/><stop offset="100%" stop-color="#1b2b43"/></linearGradient>
+    <style>
+      .title{font:700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f8fafc}
+      .sub{font:500 22px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f59e0b}
+      .label{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#eaf2fb}
+      .small{font:400 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#9fb0c7}
+      .tag{font:700 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111}
+      .ok{font:700 20px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#22c55e}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="720" rx="18" fill="none" stroke="#2a3d5c" stroke-width="2"/>
+  <text x="70" y="95" class="sub">CHARLY'S AUTO SERVICE</text>
+  <text x="70" y="145" class="title">Pre-Purchase Inspection</text>
+  <text x="70" y="180" class="small">Know before you buy • Full vehicle check • Honest report</text>
+
+  <!-- clipboard -->
+  <g transform="translate(720,210)">
+    <rect x="40" y="30" width="320" height="430" rx="16" fill="#e5e7eb" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="140" y="0" width="120" height="60" rx="10" fill="#6b7280" stroke="#9ca3af"/>
+    <rect x="165" y="15" width="70" height="30" rx="6" fill="#9ca3af"/>
+    <text x="200" y="110" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2937" font-family="system-ui">INSPECTION</text>
+    <g font-size="20" font-family="system-ui" fill="#1f2937">
+      <text x="90" y="160">☑ Engine</text>
+      <text x="90" y="200">☑ Transmission</text>
+      <text x="90" y="240">☑ Brakes</text>
+      <text x="90" y="280">☑ Suspension</text>
+      <text x="90" y="320">☑ A/C &amp; Heat</text>
+      <text x="90" y="360">☑ Leaks / Fluids</text>
+      <text x="90" y="400">☑ Tires &amp; Lights</text>
+    </g>
+  </g>
+
+  <!-- car side -->
+  <g transform="translate(120,360)">
+    <circle cx="150" cy="170" r="58" fill="#1a1f28" stroke="#4b5563" stroke-width="7"/>
+    <circle cx="150" cy="170" r="30" fill="#374151" stroke="#9ca3af" stroke-width="3"/>
+    <circle cx="540" cy="170" r="58" fill="#1a1f28" stroke="#4b5563" stroke-width="7"/>
+    <circle cx="540" cy="170" r="30" fill="#374151" stroke="#9ca3af" stroke-width="3"/>
+    <path d="M60 150 L100 70 L220 35 L430 30 L560 70 L640 95 L660 150 Z" fill="#3b82c4" fill-opacity=".75" stroke="#7fb3e0" stroke-width="3"/>
+    <path d="M235 45 L420 40 L525 75 L525 100 L235 100 Z" fill="#a9d4f5" fill-opacity=".25" stroke="#9fd0f5" stroke-width="2"/>
+    <line x1="360" y1="42" x2="360" y2="100" stroke="#9fd0f5" stroke-width="2"/>
+  </g>
+
+  <!-- magnifier -->
+  <g transform="translate(430,300)">
+    <circle cx="0" cy="0" r="70" fill="#60a5fa" fill-opacity=".12" stroke="#93c5fd" stroke-width="8"/>
+    <circle cx="0" cy="0" r="58" fill="none" stroke="#bfdbfe" stroke-width="2" opacity=".5"/>
+    <line x1="48" y1="48" x2="110" y2="110" stroke="#9ca3af" stroke-width="16" stroke-linecap="round"/>
+    <line x1="48" y1="48" x2="110" y2="110" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <g>
+    <rect x="110" y="620" width="250" height=\"38\" rx=\"8\" fill=\"#f59e0b\"/><text x=\"235\" y=\"645\" text-anchor=\"middle\" class=\"tag\">FULL VEHICLE CHECK</text>
+    <rect x=\"390\" y=\"620\" width=\"220\" height=\"38\" rx=\"8\" fill=\"#22c55e\"/><text x=\"500\" y=\"645\" text-anchor=\"middle\" class=\"tag\">BUY WITH CONFIDENCE</text>
+  </g>
+</svg>

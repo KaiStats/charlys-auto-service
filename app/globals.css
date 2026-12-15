@@ -124,3 +124,47 @@ footer { padding: 32px 0 100px; color: var(--muted); font-size: 14px; }
   .maya-wrap { bottom: 86px; right: 12px; width: min(380px, calc(100vw - 24px)); }
   footer { padding-bottom: 30px; }
 }
+
+/* Job diagrams */
+.job-diagrams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.job-card {
+  margin: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+}
+.job-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #0d1828;
+  border-bottom: 1px solid var(--line);
+}
+.job-card figcaption {
+  padding: 14px 16px 16px;
+}
+.job-card strong {
+  display: block;
+  color: #f8fafc;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+.job-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+@media (max-width: 980px) {
+  .job-diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .job-diagrams { grid-template-columns: 1fr; }
+}

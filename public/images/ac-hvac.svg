@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Auto HVAC air conditioning and heating diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101a2b"/><stop offset="100%" stop-color="#1b2b43"/></linearGradient>
+    <style>
+      .title{font:700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f8fafc}
+      .sub{font:500 22px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f59e0b}
+      .label{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#eaf2fb}
+      .small{font:400 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#9fb0c7}
+      .tag{font:700 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111}
+      .flow{font:600 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#93c5fd}
+    </style>
+    <marker id="arrowB" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#60a5fa"/></marker>
+    <marker id="arrowR" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#f87171"/></marker>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="720" rx="18" fill="none" stroke="#2a3d5c" stroke-width="2"/>
+  <text x="70" y="95" class="sub">CHARLY'S AUTO SERVICE</text>
+  <text x="70" y="145" class="title">A/C, Heating &amp; HVAC Repair</text>
+  <text x="70" y="180" class="small">Cold air diagnosis • Recharge • Compressor • Heater core • Blower</text>
+
+  <!-- system diagram -->
+  <g transform="translate(120,260)">
+    <!-- compressor -->
+    <circle cx="120" cy="180" r="85" fill="#6b7280" stroke="#d1d5db" stroke-width="3"/>
+    <circle cx="120" cy="180" r="45" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+    <circle cx="120" cy="180" r="12" fill="#9ca3af"/>
+    <text x="120" y="290" text-anchor="middle" class="label">Compressor</text>
+
+    <!-- condenser -->
+    <rect x="360" y="70" width="180" height="220" rx="10" fill="#7dd3fc" fill-opacity=".2" stroke="#7dd3fc" stroke-width="2"/>
+    <g stroke="#7dd3fc" stroke-width="1.5" opacity=".8">
+      <line x1="380" y1="90" x2="520" y2="90"/><line x1="380" y1="110" x2="520" y2="110"/><line x1="380" y1="130" x2="520" y2="130"/>
+      <line x1="380" y1="150" x2="520" y2="150"/><line x1="380" y1="170" x2="520" y2="170"/><line x1="380" y1="190" x2="520" y2="190"/>
+      <line x1="380" y1="210" x2="520" y2="210"/><line x1="380" y1="230" x2="520" y2="230"/><line x1="380" y1="250" x2="520" y2="250"/><line x1="380" y1="270" x2="520" y2="270"/>
+    </g>
+    <text x="450" y="320" text-anchor="middle" class="label">Condenser</text>
+
+    <!-- expansion valve -->
+    <polygon points="700,160 740,120 780,160 740,200" fill="#f59e0b" stroke="#fcd34d" stroke-width="2"/>
+    <text x="740" y="240" text-anchor="middle" class="label">Expansion</text>
+    <text x="740" y="262" text-anchor="middle" class="label">Valve</text>
+
+    <!-- evaporator -->
+    <rect x="860" y="70" width="160" height="220" rx="10" fill="#a7f3d0" fill-opacity=".18" stroke="#6ee7b7" stroke-width="2"/>
+    <g stroke="#6ee7b7" stroke-width="1.5" opacity=".8">
+      <line x1="880" y1="95" x2="1000" y2="95"/><line x1="880" y1="120" x2="1000" y2="120"/><line x1="880" y1="145" x2="1000" y2="145"/>
+      <line x1="880" y1="170" x2="1000" y2="170"/><line x1="880" y1="195" x2="1000" y2="195"/><line x1="880" y1="220" x2="1000" y2="220"/><line x1="880" y1="245" x2="1000" y2="245"/><line x1="880" y1="270" x2="1000" y2="270"/>
+    </g>
+    <text x="940" y="320" text-anchor="middle" class="label">Evaporator</text>
+
+    <!-- lines hot/cold -->
+    <path d="M205 150 L360 130" fill="none" stroke="#f87171" stroke-width="5" marker-end="url(#arrowR)"/>
+    <text x="270" y="120" class="flow" fill="#fca5a5">HIGH PRESSURE</text>
+    <path d="M540 180 L700 170" fill="none" stroke="#f87171" stroke-width="5" marker-end="url(#arrowR)"/>
+    <path d="M780 170 L860 170" fill="none" stroke="#60a5fa" stroke-width="5" marker-end="url(#arrowB)"/>
+    <path d="M940 70 C940 20, 200 10, 150 95" fill="none" stroke="#60a5fa" stroke-width="5" marker-end="url(#arrowB)"/>
+    <text x="560" y="45" class="flow">LOW PRESSURE (COLD)</text>
+
+    <!-- cold air output -->
+    <g fill="#93c5fd" opacity=".8">
+      <path d="M980 340 l-10 30 20 0z"/><path d="M940 340 l-10 30 20 0z"/><path d="M900 340 l-10 30 20 0z"/>
+    </g>
+    <text x="940" y="400" text-anchor="middle" class="label" fill="#93c5fd">Cold Air to Cabin</text>
+  </g>
+
+  <!-- bottom info -->
+  <g transform="translate(70,640)">
+    <rect x="0" y="0" width="260" height="70" rx="10" fill="#17243a" stroke="#2f4568"/>
+    <text x="130" y="30" text-anchor="middle" class="label">A/C Not Cold?</text>
+    <text x="130" y="54" text-anchor="middle" class="small">Leak check &amp; recharge</text>
+    <rect x="280" y="0" width="260" height="70" rx="10" fill="#17243a" stroke="#2f4568"/>
+    <text x="410" y="30" text-anchor="middle" class="label">No Heat?</text>
+    <text x="410" y="54" text-anchor="middle" class="small">Heater core &amp; blower</text>
+    <rect x="560" y="0" width="260" height="70" rx="10" fill="#17243a" stroke="#2f4568"/>
+    <text x="690" y="30" text-anchor="middle" class="label">Compressor</text>
+    <text x="690" y="54" text-anchor="middle" class="small">Repair &amp; replacement</text>
+    <rect x="840" y="0" width="220" height="70" rx="10" fill="#f59e0b"/>
+    <text x="950" y="32" text-anchor="middle" class="tag" font-size="18">Call (702) 647-1920</text>
+    <text x="950" y="56" text-anchor="middle" class="tag" font-size="14">Las Vegas, NV</text>
+  </g>
+</svg>

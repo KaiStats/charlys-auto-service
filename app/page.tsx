@@ -42,6 +42,59 @@ const serviceGroups = [
   },
 ];
 
+const jobDiagrams = [
+  {
+    src: "/images/general-mechanic.svg",
+    title: "General Mechanic",
+    desc: "Domestic & import • complete auto repair",
+  },
+  {
+    src: "/images/engine-repair.svg",
+    title: "Engine Repair",
+    desc: "Engine diagnostics, performance, leaks & overheating",
+  },
+  {
+    src: "/images/transmission.svg",
+    title: "Transmission Service",
+    desc: "Transmission repair, shifting issues & leak inspection",
+  },
+  {
+    src: "/images/brakes-suspension.svg",
+    title: "Brakes & Suspension",
+    desc: "Steering, suspension, vibration & noise diagnosis",
+  },
+  {
+    src: "/images/ac-hvac.svg",
+    title: "A/C & HVAC",
+    desc: "Auto HVAC repair, cold-air and heating diagnosis",
+  },
+  {
+    src: "/images/electrical-diagnostics.svg",
+    title: "Electrical & Diagnostics",
+    desc: "Check engine light, no-start, lights & scanning",
+  },
+  {
+    src: "/images/tires-alignment.svg",
+    title: "Tires, Rims & Alignment",
+    desc: "New tires & rims, wheel alignment, TPMS diagnosis",
+  },
+  {
+    src: "/images/maintenance-oil-change.svg",
+    title: "Oil Change & Maintenance",
+    desc: "Oil changes, fluids, filters & routine maintenance",
+  },
+  {
+    src: "/images/exhaust-repair.svg",
+    title: "Exhaust Repair",
+    desc: "Muffler, catalytic converter, leaks & exhaust noise",
+  },
+  {
+    src: "/images/pre-purchase-inspection.svg",
+    title: "Pre-Purchase Inspection",
+    desc: "Full vehicle check before you buy a used car",
+  },
+];
+
 export default function Home() {
   return (
     <>
@@ -148,6 +201,28 @@ export default function Home() {
                   </ul>
                 </div>
               ))}
+            </div>
+
+            <div style={{ marginTop: 42 }}>
+              <div className="section-kicker">Service diagrams</div>
+              <h3 style={{ fontSize: 28, margin: "6px 0 8px", color: "#f8fafc" }}>
+                Automotive jobs we handle
+              </h3>
+              <p className="sub" style={{ marginBottom: 18 }}>
+                General mechanic for domestic &amp; import vehicles — complete auto repair,
+                new tires &amp; rims, and wheel alignment.
+              </p>
+              <div className="job-diagrams">
+                {jobDiagrams.map((job) => (
+                  <figure className="job-card" key={job.src}>
+                    <img src={job.src} alt={`${job.title} diagram`} loading="lazy" />
+                    <figcaption>
+                      <strong>{job.title}</strong>
+                      <span>{job.desc}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
         </section>
