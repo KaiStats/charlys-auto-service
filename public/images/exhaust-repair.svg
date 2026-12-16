@@ -1,15 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Auto exhaust repair diagram">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101a2b"/><stop offset="100%" stop-color="#1b2b43"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101112"/><stop offset="100%" stop-color="#1d2023"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F2F0EA" stroke-opacity="0.04" stroke-width="1"/></pattern>
     <style>
-      .title{font:700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f8fafc}
-      .sub{font:500 22px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f59e0b}
-      .label{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#eaf2fb}
-      .small{font:400 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#9fb0c7}
+      .title{font:700 46px Barlow Condensed,Arial Narrow,sans-serif;fill:#F2F0EA;letter-spacing:1px}
+      .sub{font:500 14px IBM Plex Mono,ui-monospace,monospace;fill:#A5A7AA;letter-spacing:2px}
+      .label{font:600 14px Manrope,system-ui,sans-serif;fill:#C9CBCE}
+      .small{font:500 12px Manrope,system-ui,sans-serif;fill:#A5A7AA}
       .tag{font:700 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111}
     </style>
   </defs>
   <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#F2F0EA" stroke-opacity="0.12"/> 
+  <path d="M24 92 L1176 92" stroke="#F2F0EA" stroke-opacity="0.12"/>
   <rect x="40" y="40" width="1120" height="720" rx="18" fill="none" stroke="#2a3d5c" stroke-width="2"/>
   <text x="70" y="95" class="sub">CHARLY'S AUTO SERVICE</text>
   <text x="70" y="145" class="title">Exhaust Repair</text>
@@ -60,14 +64,18 @@
   </g>
 
   <g stroke="#f59e0b" stroke-width="2.5">
-    <line x1="570" y1="420" x2="520" y2="450"/><circle cx="570" cy="420" r="4" fill="#f59e0b"/>
-    <line x1="940" y1="420" x2="940" y2="360"/><circle cx="940" cy="420" r="4" fill="#f59e0b"/>
+    <line x1="570" y1="420" x2="520" y2="450"/><circle cx="570" cy="420" r="4" fill="#D72C35"/>
+    <line x1="940" y1="420" x2="940" y2="360"/><circle cx="940" cy="420" r="4" fill="#D72C35"/>
   </g>
-  <rect x="860" y="425" width="160" height="38" rx="8" fill="#f59e0b"/><text x="940" y="450" text-anchor="middle" class="tag">MUFFLER</text>
+  <rect x="860" y="425" width="160" height="38" rx="8" fill="#D72C35"/><text x="940" y="450" text-anchor="middle" class="tag">MUFFLER</text>
 
   <g transform="translate(70,700)">
     <rect x="0" y="0" width="260" height="44" rx="8" fill="#17243a" stroke="#2f4568"/><text x="130" y="28" text-anchor="middle" class="label">Exhaust Repair</text>
     <rect x="280" y="0" width="260" height="44" rx="8" fill="#17243a" stroke="#2f4568"/><text x="410" y="28" text-anchor="middle" class="label">Leak &amp; Noise Fix</text>
     <rect x="560" y="0" width=\"280\" height=\"44\" rx=\"8\" fill=\"#17243a\" stroke=\"#2f4568\"/><text x=\"700\" y=\"28\" text-anchor=\"middle\" class=\"label\">Emissions / Smoke</text>
+  </g>
+  <g font-family="IBM Plex Mono,ui-monospace,monospace" font-size="10" fill="#8C8F92" letter-spacing="1.5">
+    <text x="48" y="770">DIAGRAM REF / CHARLY'S AUTO SERVICE / ILLUSTRATIVE</text>
+    <text x="980" y="770" text-anchor="end">NOT TO SCALE</text>
   </g>
 </svg>

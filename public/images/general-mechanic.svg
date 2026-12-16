@@ -1,25 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="General mechanic domestic and import complete auto repair diagram">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f1b2d"/>
-      <stop offset="100%" stop-color="#1a2a42"/>
-    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101112"/><stop offset="100%" stop-color="#1d2023"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F2F0EA" stroke-opacity="0.04" stroke-width="1"/></pattern>
     <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#3b82c4"/>
       <stop offset="100%" stop-color="#1e4f7a"/>
     </linearGradient>
     <style>
-      .title{font:700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f8fafc}
-      .sub{font:500 22px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f59e0b}
-      .label{font:600 20px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#e6eef8}
-      .small{font:400 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#9fb0c7}
-      .note{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111}
+      .title{font:700 46px Barlow Condensed,Arial Narrow,sans-serif;fill:#F2F0EA;letter-spacing:1px}
+      .sub{font:500 14px IBM Plex Mono,ui-monospace,monospace;fill:#A5A7AA;letter-spacing:2px}
+      .label{font:600 14px Manrope,system-ui,sans-serif;fill:#C9CBCE}
+      .small{font:500 12px Manrope,system-ui,sans-serif;fill:#A5A7AA}
+      .note{font:500 13px IBM Plex Mono,ui-monospace,monospace;fill:#D7D8D6}
     </style>
     <filter id="shadow" x="-5%" y="-5%" width="115%" height="130%">
       <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity=".35"/>
     </filter>
   </defs>
   <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#F2F0EA" stroke-opacity="0.12"/> 
+  <path d="M24 92 L1176 92" stroke="#F2F0EA" stroke-opacity="0.12"/>
   <!-- subtle grid -->
   <g stroke="#22324a" stroke-width="1" opacity=".6">
     <path d="M0 700h1200M0 620h1200M0 540h1200M0 460h1200M0 380h1200M0 300h1200M0 220h1200M0 140h1200"/>
@@ -58,19 +59,19 @@
 
   <!-- callouts -->
   <g stroke="#f59e0b" stroke-width="2" fill="none">
-    <line x1="350" y1="390" x2="350" y2="330"/><circle cx="350" cy="390" r="4" fill="#f59e0b"/>
-    <line x1="690" y1="360" x2="760" y2="310"/><circle cx="690" cy="360" r="4" fill="#f59e0b"/>
-    <line x1="900" y1="470" x2="970" y2="520"/><circle cx="900" cy="470" r="4" fill="#f59e0b"/>
-    <line x1="340" y1="560" x2="340" y2="620"/><circle cx="340" cy="560" r="4" fill="#f59e0b"/>
+    <line x1="350" y1="390" x2="350" y2="330"/><circle cx="350" cy="390" r="4" fill="#D72C35"/>
+    <line x1="690" y1="360" x2="760" y2="310"/><circle cx="690" cy="360" r="4" fill="#D72C35"/>
+    <line x1="900" y1="470" x2="970" y2="520"/><circle cx="900" cy="470" r="4" fill="#D72C35"/>
+    <line x1="340" y1="560" x2="340" y2="620"/><circle cx="340" cy="560" r="4" fill="#D72C35"/>
   </g>
   <g>
-    <rect x="250" y="285" width="180" height="40" rx="8" fill="#f59e0b"/>
+    <rect x="250" y="285" width="180" height="40" rx="8" fill="#D72C35"/>
     <text x="340" y="312" text-anchor="middle" class="note">ENGINE &amp; DRIVETRAIN</text>
-    <rect x="700" y="265" width="170" height="40" rx="8" fill="#f59e0b"/>
+    <rect x="700" y="265" width="170" height="40" rx="8" fill="#D72C35"/>
     <text x="785" y="292" text-anchor="middle" class="note">ELECTRICAL</text>
-    <rect x="900" y="520" width="170" height="40" rx="8" fill="#f59e0b"/>
+    <rect x="900" y="520" width="170" height="40" rx="8" fill="#D72C35"/>
     <text x="985" y="547" text-anchor="middle" class="note">BRAKES &amp; TIRES</text>
-    <rect x="250" y="625" width="180" height="40" rx="8" fill="#f59e0b"/>
+    <rect x="250" y="625" width="180" height="40" rx="8" fill="#D72C35"/>
     <text x="340" y="652" text-anchor="middle" class="note">SUSPENSION</text>
   </g>
 
@@ -82,7 +83,11 @@
     <text x="380" y="28" text-anchor="middle" class="label" font-size="18">Import</text>
     <rect x="520" y="0" width="300" height="44" rx="8" fill="#17243a" stroke="#2f4568"/>
     <text x="670" y="28" text-anchor="middle" class="label" font-size="18">Complete Auto Repair</text>
-    <rect x="840" y="0" width="220" height="44" rx="8" fill="#f59e0b"/>
+    <rect x="840" y="0" width="220" height="44" rx="8" fill="#D72C35"/>
     <text x="950" y="28" text-anchor="middle" class="note">(702) 647-1920</text>
+  </g>
+  <g font-family="IBM Plex Mono,ui-monospace,monospace" font-size="10" fill="#8C8F92" letter-spacing="1.5">
+    <text x="48" y="770">DIAGRAM REF / CHARLY'S AUTO SERVICE / ILLUSTRATIVE</text>
+    <text x="980" y="770" text-anchor="end">NOT TO SCALE</text>
   </g>
 </svg>

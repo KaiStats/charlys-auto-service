@@ -46,3 +46,11 @@ Open http://localhost:3000.
 - Tool: `book_job` (customer_name, phone, service_type, urgency, address, slot, notes?)
 - Flow: greet -> collect 5 fields one at a time -> offer 2 slots within 9:00 AM–6:00 PM -> book on confirmation -> return booking.
 - Safety: server-side key only, message payload validation, no PII logged (only booking id/type/slot/time).
+
+## Supabase (production bookings)
+1. Create a Supabase project and run `supabase/bookings.sql` in the SQL editor.
+2. Set server-side env vars in Vercel (never `NEXT_PUBLIC_`):
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `ANTHROPIC_API_KEY`
+3. Redeploy. `/api/intake` and `/api/request` will save bookings to `public.bookings` (RLS enabled; no anon/authenticated policies).
