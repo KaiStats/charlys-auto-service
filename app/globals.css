@@ -315,16 +315,57 @@ ul { padding: 0; list-style: none; }
   border-right: 1px solid var(--line-dark);
   overflow: hidden;
 }
-.anatomy-visual svg { width: 100%; height: auto; }
 .anatomy-visual .visual-label {
   position: absolute; top: 24px; left: 24px;
   font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: #7e8185;
 }
-.hotspot { cursor: pointer; }
-.hotspot circle { transition: fill 200ms ease, stroke 200ms ease, r 200ms ease; }
-.hotspot:hover circle, .hotspot.active circle { fill: rgba(215,44,53,0.18); stroke: var(--red); }
-.hotspot text { font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.12em; fill: #b8babd; }
-.hotspot.active text, .hotspot:hover text { fill: #f2f0ea; }
+.anatomy-visual { display: flex; align-items: center; }
+@property --fx { syntax: "<percentage>"; inherits: true; initial-value: 35%; }
+@property --fy { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+.anatomy-stage {
+  position: relative; width: 100%;
+  transition: --fx 700ms cubic-bezier(.65,0,.25,1), --fy 700ms cubic-bezier(.65,0,.25,1);
+}
+.anatomy-stage img {
+  width: 100%; height: auto;
+  /* Feather the render into the panel so no rectangle edge shows */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+/* Dims everything except the selected system */
+.stage-focus {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--fx) var(--fy), rgba(16,17,18,0) 0, rgba(16,17,18,0) 11%, rgba(20,22,24,0.55) 30%, rgba(20,22,24,0.7) 100%);
+}
+.hotspot {
+  position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  display: grid; place-items: center;
+}
+.hs-ring {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 1.5px solid #c9cbcd; background: rgba(16,17,18,0.7);
+  box-shadow: 0 0 0 4px rgba(16,17,18,0.35);
+  transition: width 260ms ease, height 260ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+.hotspot:hover .hs-ring { border-color: var(--porcelain); }
+.hotspot.active .hs-ring { width: 22px; height: 22px; border-color: var(--red); background: rgba(215,44,53,0.25); }
+.hotspot.active .hs-ring::after {
+  content: ""; position: absolute; inset: 11px; border-radius: 50%; border: 1px solid var(--red);
+  animation: ping 1200ms cubic-bezier(.2,.7,.2,1) 1 both;
+}
+@keyframes ping { from { inset: 11px; opacity: 1; } to { inset: -6px; opacity: 0; } }
+.hotspot:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.hs-label {
+  position: absolute; left: 36px; top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #e4e2dc; white-space: nowrap;
+  padding: 5px 8px; background: rgba(16,17,18,0.82); border-left: 1px solid var(--line-dark);
+}
+.hs-label em { font-style: normal; display: none; }
+.hotspot.active .hs-label { border-left-color: var(--red); color: #fff; }
+.hotspot.active .hs-label em, .hotspot:hover .hs-label em { display: inline; }
 .car-part { transition: fill 250ms ease, stroke 250ms ease, opacity 250ms ease; }
 .car-part.active { fill: rgba(215,44,53,0.20) !important; stroke: #e2555d !important; opacity: 1; }
 .anatomy-panel { padding: 40px; display: flex; flex-direction: column; justify-content: center; }
@@ -507,7 +548,8 @@ ul { padding: 0; list-style: none; }
 
 @media (max-width: 1180px) {
   .anatomy-layout, .maya-layout, .contact-layout { grid-template-columns: 1fr; }
-  .anatomy-visual { border-right: 0; border-bottom: 1px solid var(--line-dark); min-height: 420px; }
+  .anatomy-visual { border-right: 0; border-bottom: 1px solid var(--line-dark); min-height: 0; flex-direction: column; align-items: stretch; }
+  .anatomy-visual .visual-label { position: static; margin-bottom: 8px; }
   .chapter, .chapter.reverse { grid-template-columns: 1fr; min-height: auto; }
   .chapter.reverse .chapter-media, .chapter.reverse .chapter-content { order: initial; }
   .chapter-media { min-height: 52vw; }
@@ -554,6 +596,9 @@ ul { padding: 0; list-style: none; }
   .section-dark, .section-light, .section-titanium { padding: 72px 0; }
   .chapter-content { padding: 34px 24px; }
   .anatomy-visual, .anatomy-panel, .form-card { padding: 24px; }
+  .hs-label { display: none; }
+  .hs-ring { width: 12px; height: 12px; }
+  .hotspot.active .hs-ring { width: 18px; height: 18px; }
   .process-grid { grid-template-columns: 1fr; }
   .maya-shell { min-height: 520px; }
   .maya-messages { padding: 18px; }

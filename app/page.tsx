@@ -108,6 +108,18 @@ const CHAPTERS = [
   },
 ];
 
+// Hotspot positions (% of the render) on the parts each system covers.
+const SYSTEM_SPOTS: Record<SystemKey, [number, number]> = {
+  engine: [35, 50],
+  transmission: [50, 55],
+  suspension: [45.5, 73],
+  climate: [18.5, 59],
+  diagnostics: [54, 41.5],
+};
+
+// Per-system renders replace the shared cutaway as they are generated.
+const SYSTEM_RENDERS: Partial<Record<SystemKey, string>> = {};
+
 function VehicleAnatomy({
   active,
   onSelect,
@@ -115,86 +127,38 @@ function VehicleAnatomy({
   active: SystemKey;
   onSelect: (k: SystemKey) => void;
 }) {
-  const is = (k: SystemKey) => active === k;
+  const [fx, fy] = SYSTEM_SPOTS[active];
+  const render = SYSTEM_RENDERS[active];
   return (
-    <svg viewBox="0 0 1000 420" role="img" aria-label="Illustrative vehicle diagram with selectable service areas">
-      <defs>
-        <style>{`
-          .car-body{fill:#2a2d31;stroke:#7a7d81;stroke-width:2}
-          .car-glass{fill:#8fa3b3;fill-opacity:.18;stroke:#9aaab6;stroke-width:1.5}
-          .car-wheel{fill:#141618;stroke:#6f7378;stroke-width:5}
-          .car-wheel-inner{fill:#2f3337;stroke:#a5a7aa;stroke-width:2}
-          .hl{fill:#2a2d31;stroke:#666a6f;stroke-width:1.5}
-        `}</style>
-      </defs>
-      {/* base car */}
-      <g transform="translate(70,120)">
-        <ellipse cx="170" cy="185" rx="210" ry="18" fill="#000" opacity=".35" />
-        <ellipse cx="690" cy="185" rx="210" ry="18" fill="#000" opacity=".35" />
-        <path className="car-body" d="M60 150 L120 70 L300 28 L560 20 L730 60 L860 92 L880 150 Z" />
-        <path className="car-glass" d="M315 40 L545 32 L700 68 L700 100 L315 100 Z" />
-        <line x1="470" y1="34" x2="470" y2="100" stroke="#9aaab6" strokeWidth="1.5" />
-        <path d="M820 105 L875 118 L868 145 L812 140 Z" fill="#d7c98a" stroke="#b9aa63" />
-        <path d="M65 108 L105 102 L110 132 L72 138 Z" fill="#b86a6a" stroke="#8f4f4f" />
-        <rect x="420" y="132" width="90" height="16" rx="4" fill="#17191b" stroke="#6f7378" />
-        <g>
-          <circle className="car-wheel" cx="210" cy="165" r="72" />
-          <circle className="car-wheel-inner" cx="210" cy="165" r="40" />
-          <circle cx="210" cy="165" r="9" fill="#a5a7aa" />
-        </g>
-        <g>
-          <circle className="car-wheel" cx="730" cy="165" r="72" />
-          <circle className="car-wheel-inner" cx="730" cy="165" r="40" />
-          <circle cx="730" cy="165" r="9" fill="#a5a7aa" />
-        </g>
-
-        {/* interactive zones */}
-        <g className={`car-part ${is("engine") ? "active" : ""}`}>
-          <path d="M650 78 L835 108 L845 145 L650 145 Z" fill={is("engine") ? "rgba(215,44,53,0.20)" : "rgba(255,255,255,0.02)"} stroke={is("engine") ? "#D72C35" : "#666a6f"} strokeWidth="1.5" />
-          <text x="748" y="122" textAnchor="middle" fill={is("engine") ? "#f2f0ea" : "#a5a7aa"} fontSize="11" fontFamily="var(--font-mono), monospace" letterSpacing="2">ENGINE</text>
-        </g>
-        <g className={`car-part ${is("transmission") ? "active" : ""}`}>
-          <rect x="430" y="112" width="170" height="42" rx="4" fill={is("transmission") ? "rgba(215,44,53,0.20)" : "rgba(255,255,255,0.02)"} stroke={is("transmission") ? "#D72C35" : "#666a6f"} strokeWidth="1.5" />
-          <text x="515" y="138" textAnchor="middle" fill={is("transmission") ? "#f2f0ea" : "#a5a7aa"} fontSize="10" fontFamily="var(--font-mono), monospace" letterSpacing="2">DRIVETRAIN</text>
-        </g>
-        <g className={`car-part ${is("suspension") ? "active" : ""}`}>
-          <circle cx="210" cy="165" r="84" fill="none" stroke={is("suspension") ? "#D72C35" : "#666a6f"} strokeWidth="1.5" />
-          <circle cx="730" cy="165" r="84" fill="none" stroke={is("suspension") ? "#D72C35" : "#666a6f"} strokeWidth="1.5" />
-          <line x1="294" y1="165" x2="646" y2="165" stroke={is("suspension") ? "#D72C35" : "#666a6f"} strokeDasharray="6 6" />
-          <text x="470" y="190" textAnchor="middle" fill={is("suspension") ? "#f2f0ea" : "#a5a7aa"} fontSize="10" fontFamily="var(--font-mono), monospace" letterSpacing="2">SUSPENSION</text>
-        </g>
-        <g className={`car-part ${is("climate") ? "active" : ""}`}>
-          <path d="M315 44 L470 36 L470 96 L315 96 Z" fill={is("climate") ? "rgba(215,44,53,0.20)" : "rgba(255,255,255,0.02)"} stroke={is("climate") ? "#D72C35" : "#666a6f"} strokeWidth="1.5" />
-          <text x="392" y="73" textAnchor="middle" fill={is("climate") ? "#f2f0ea" : "#a5a7aa"} fontSize="10" fontFamily="var(--font-mono), monospace" letterSpacing="2">HVAC</text>
-        </g>
-        <g className={`car-part ${is("diagnostics") ? "active" : ""}`}>
-          <rect x="120" y="30" width="120" height="34" rx="2" fill={is("diagnostics") ? "rgba(215,44,53,0.20)" : "rgba(255,255,255,0.02)"} stroke={is("diagnostics") ? "#D72C35" : "#666a6f"} strokeWidth="1.5" />
-          <text x="180" y="52" textAnchor="middle" fill={is("diagnostics") ? "#f2f0ea" : "#a5a7aa"} fontSize="10" fontFamily="var(--font-mono), monospace" letterSpacing="2">DIAG</text>
-          <line x1="240" y1="52" x2="320" y2="80" stroke={is("diagnostics") ? "#D72C35" : "#777"} strokeDasharray="4 5" />
-        </g>
-      </g>
-
-      {/* hotspots */}
-      {(
-        [
-          ["engine", 860, 300],
-          ["transmission", 585, 340],
-          ["suspension", 280, 345],
-          ["climate", 460, 150],
-          ["diagnostics", 250, 140],
-        ] as [SystemKey, number, number][]
-      ).map(([k, x, y]) => (
-        <g key={k} className={`hotspot ${is(k) ? "active" : ""}`} onClick={() => onSelect(k)} role="button" tabIndex={0}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSelect(k); } }}>
-          <circle cx={x} cy={y} r={is(k) ? 18 : 14} fill={is(k) ? "rgba(215,44,53,0.22)" : "rgba(16,17,18,0.6)"} stroke={is(k) ? "#D72C35" : "#A5A7AA"} strokeWidth="1.5" />
-          <circle cx={x} cy={y} r="3" fill={is(k) ? "#D72C35" : "#A5A7AA"} />
-          <text x={x + 24} y={y + 4}>{SYSTEMS[k].index}</text>
-        </g>
+    <div className="anatomy-stage" style={{ "--fx": `${fx}%`, "--fy": `${fy}%` } as React.CSSProperties}>
+      <img
+        src={render ?? "/images/systems/cutaway-1600.webp"}
+        srcSet={render ? undefined : "/images/systems/cutaway-960.webp 960w, /images/systems/cutaway-1600.webp 1600w"}
+        sizes="(max-width: 1180px) 100vw, 60vw"
+        width={1600}
+        height={900}
+        loading="lazy"
+        decoding="async"
+        alt="Illustrative 3D cutaway render of a coupe showing its engine, drivetrain, suspension and climate components"
+      />
+      <div className="stage-focus" aria-hidden="true" />
+      {(Object.keys(SYSTEMS) as SystemKey[]).map((k) => (
+        <button
+          key={k}
+          type="button"
+          className={`hotspot ${active === k ? "active" : ""}`}
+          style={{ left: `${SYSTEM_SPOTS[k][0]}%`, top: `${SYSTEM_SPOTS[k][1]}%` }}
+          onClick={() => onSelect(k)}
+          aria-pressed={active === k}
+          aria-label={`${SYSTEMS[k].index} ${SYSTEMS[k].name}`}
+        >
+          <span className="hs-ring" aria-hidden="true" />
+          <span className="hs-label" aria-hidden="true">
+            {SYSTEMS[k].index}<em> {SYSTEMS[k].name}</em>
+          </span>
+        </button>
       ))}
-      <text x="70" y="395" fill="#6f7378" fontSize="11" fontFamily="var(--font-mono), monospace" letterSpacing="2">
-        ILLUSTRATIVE DIAGRAM — SELECT A SYSTEM
-      </text>
-    </svg>
+    </div>
   );
 }
 
@@ -338,7 +302,7 @@ export default function Home() {
 
             <div className="anatomy-layout">
               <div className="anatomy-visual">
-                <div className="visual-label">Interactive service explorer / illustrative</div>
+                <div className="visual-label">Interactive service explorer / illustrative 3D render</div>
                 <VehicleAnatomy active={active} onSelect={setActive} />
               </div>
               <div className="anatomy-panel" aria-live="polite">
