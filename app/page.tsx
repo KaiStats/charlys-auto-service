@@ -200,6 +200,7 @@ function VehicleAnatomy({
 
 export default function Home() {
   const [solid, setSolid] = useState(false);
+  const [section, setSection] = useState("");
   const [active, setActive] = useState<SystemKey>("engine");
   const [form, setForm] = useState({
     name: "", phone: "", vehicle: "", service: "General diagnosis", message: "",
@@ -213,6 +214,18 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ["top", "systems", "process", "maya", "appointment"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   const activeSystem = SYSTEMS[active];
@@ -246,16 +259,16 @@ export default function Home() {
     <>
       <header className={`site-header ${solid ? "solid" : ""}`}>
         <div className="wrap nav">
-          <a className="brand" href="#top" aria-label="Charly's Auto Service home">
+          <a className="brand" href="#top">
             Charly&apos;s <span>Auto Service</span>
             <small>Las Vegas / Automotive</small>
           </a>
           <nav className="nav-links" aria-label="Primary">
-            <a className="navlink" href="#systems">Services</a>
-            <a className="navlink" href="#process">Process</a>
-            <a className="navlink" href="#maya">Ask Maya</a>
+            <a className="navlink" href="#systems" aria-current={section === "systems" ? "true" : undefined}>Services</a>
+            <a className="navlink" href="#process" aria-current={section === "process" ? "true" : undefined}>Process</a>
+            <a className="navlink" href="#maya" aria-current={section === "maya" ? "true" : undefined}>Ask Maya</a>
             <a className="navlink" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
-            <a className="btn btn-primary" href="#appointment">Schedule Service ↗</a>
+            <a className="btn btn-primary" href="#appointment">Schedule Service <span className="btn-arrow" aria-hidden="true">↗</span></a>
           </nav>
         </div>
       </header>
@@ -264,7 +277,11 @@ export default function Home() {
         <section className="hero">
           <div className="hero-media" aria-hidden="true">
             <img
-              src="/images/photos/hero.webp"
+              src="/images/photos/hero-graded-2000.webp"
+              srcSet="/images/photos/hero-graded-1100.webp 1100w, /images/photos/hero-graded-2000.webp 2000w"
+              sizes="100vw"
+              width={2000}
+              height={1125}
               alt=""
               fetchPriority="high"
               decoding="async"
@@ -282,7 +299,7 @@ export default function Home() {
                 vehicles Las Vegas drivers depend on every day.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="#appointment">Schedule Service ↗</a>
+                <a className="btn btn-primary" href="#appointment">Schedule Service <span className="btn-arrow" aria-hidden="true">↗</span></a>
                 <a className="btn btn-ghost" href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</a>
               </div>
               <div className="hero-meta">
@@ -333,7 +350,7 @@ export default function Home() {
                     <li key={s}>{s}</li>
                   ))}
                 </ul>
-                <a className="btn btn-primary" href="#appointment">Schedule Service ↗</a>
+                <a className="btn btn-primary" href="#appointment">Schedule Service <span className="btn-arrow" aria-hidden="true">↗</span></a>
                 <div className="anatomy-tabs" aria-label="Select vehicle system">
                   {(Object.keys(SYSTEMS) as SystemKey[]).map((k) => (
                     <button
@@ -386,7 +403,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <div>
-                  <a className="btn btn-dark" href="#appointment">Request Appointment ↗</a>
+                  <a className="btn btn-dark" href="#appointment">Request Appointment <span className="btn-arrow" aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </article>
@@ -511,7 +528,7 @@ export default function Home() {
 
               <div className="contact-actions">
                 <a className="btn btn-primary" href={`tel:${PHONE_TEL}`}>Call the Shop</a>
-                <a className="btn btn-dark" href={MAPS_URL} target="_blank" rel="noopener noreferrer">Get Directions ↗</a>
+                <a className="btn btn-dark" href={MAPS_URL} target="_blank" rel="noopener noreferrer">Get Directions <span className="btn-arrow" aria-hidden="true">↗</span></a>
               </div>
             </div>
 
@@ -561,7 +578,7 @@ export default function Home() {
                     sensitive personal information. For emergencies, call the shop.
                   </p>
                   <button className="btn btn-primary" type="submit" disabled={status.type === "loading"}>
-                    {status.type === "loading" ? "Sending..." : "Send Request ↗"}
+                    {status.type === "loading" ? "Sending..." : <>Send Request <span className="btn-arrow" aria-hidden="true">↗</span></>}
                   </button>
                 </div>
                 {status.type === "ok" && <div className="form-status success" role="status">{status.msg}</div>}
