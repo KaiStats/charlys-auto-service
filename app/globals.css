@@ -469,6 +469,7 @@ ul { padding: 0; list-style: none; }
 .maya-shell-head .title {
   font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #eceae5;
 }
+.maya-shell-head .title { display: flex; align-items: center; gap: 12px; }
 .maya-shell-head .status { font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.12em; color: #8f9295; text-transform: uppercase; }
 .maya-shell-head .status::before { content: "●"; color: #5fa86a; margin-right: 8px; font-size: 8px; vertical-align: middle; }
 .maya-chat { display: flex; flex-direction: column; min-height: 560px; }
@@ -547,6 +548,50 @@ ul { padding: 0; list-style: none; }
 .footer-meta { font-size: 13px; color: #8f9295; line-height: 1.9; text-align: right; }
 .footer-meta a { color: #c9cbcd; text-decoration: underline; text-underline-offset: 4px; }
 
+/* Maya mascot + floating widget */
+.maya-avatar {
+  position: relative; display: inline-block; flex: 0 0 auto; overflow: hidden;
+  border: 1px solid rgba(242,240,234,0.22); background: #101112;
+}
+.maya-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.maya-avatar.talking { border-color: var(--red); }
+.maya-widget {
+  position: fixed; right: 24px; bottom: 24px; z-index: 110;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.maya-widget.is-hidden { opacity: 0; transform: translateY(12px); pointer-events: none; }
+.maya-fab {
+  display: flex; align-items: center; gap: 0; padding: 0;
+  background: var(--carbon); border: 1px solid rgba(242,240,234,0.28);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  transition: border-color 200ms ease, transform 120ms ease;
+}
+.maya-fab:hover { border-color: var(--porcelain); }
+.maya-fab:active { transform: translateY(1px); }
+.maya-fab:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.maya-fab .maya-avatar { border: 0; }
+.maya-fab-label {
+  padding: 0 18px; font-family: var(--font-mono), monospace; font-size: 11px;
+  letter-spacing: 0.16em; text-transform: uppercase; color: #eceae5;
+}
+.maya-panel {
+  width: 380px; max-height: min(620px, calc(100svh - 140px));
+  display: flex; flex-direction: column;
+  background: var(--titanium); border: 1px solid var(--line-dark);
+  box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+  animation: fadeIn 240ms ease-out both;
+}
+.maya-panel .maya-chat { min-height: 0; flex: 1; overflow: hidden; }
+.maya-panel-head {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line-dark);
+}
+.maya-panel-head .title { font-family: var(--font-display), sans-serif; font-size: 22px; text-transform: uppercase; line-height: 1; }
+.maya-panel-head .sub { font-family: var(--font-mono), monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #b8babd; margin-top: 4px; }
+.maya-close { margin-left: auto; width: 44px; height: 44px; font-size: 24px; color: #d6d5d0; }
+.maya-close:hover { color: #fff; }
+.maya-close:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+
 /* Mobile action bar */
 .mobile-bar { display: none; }
 
@@ -621,6 +666,9 @@ ul { padding: 0; list-style: none; }
   }
   .mobile-bar a:last-child { border-right: 0; color: #fff; background: var(--red); }
   body { padding-bottom: 58px; }
+  .maya-widget { right: 14px; bottom: 72px; }
+  .maya-fab-label { display: none; }
+  .maya-panel { width: calc(100vw - 28px); max-height: calc(100svh - 170px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

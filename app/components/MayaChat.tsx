@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -11,7 +11,13 @@ const STARTERS = [
   "I need an oil change.",
 ];
 
-export default function MayaChat() {
+// Roughly how long Maya's avatar keeps "talking" after a reply lands.
+const TALK_MS_PER_CHAR = 30;
+const TALK_MAX_MS = 4000;
+
+export default function MayaChat({ onTalkingChange }: { onTalkingChange?: (talking: boolean) => void }) {
+  const inputId = useId();
+  const [talking, setTalking] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([
     {
       role: "assistant",
@@ -23,6 +29,15 @@ export default function MayaChat() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => onTalkingChange?.(talking || loading), [talking, loading, onTalkingChange]);
+
+  useEffect(() => {
+    if (!talking) return;
+    const last = messages[messages.length - 1]?.content ?? "";
+    const t = setTimeout(() => setTalking(false), Math.min(last.length * TALK_MS_PER_CHAR, TALK_MAX_MS));
+    return () => clearTimeout(t);
+  }, [talking, messages]);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -49,6 +64,7 @@ export default function MayaChat() {
           ? data.reply
           : "Thanks — please call (702) 647-1920 and we’ll help you right away.";
       setMessages([...next, { role: "assistant", content: reply }]);
+      setTalking(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
@@ -92,11 +108,11 @@ export default function MayaChat() {
           send(input);
         }}
       >
-        <label htmlFor="maya-input" style={{ position: "absolute", left: "-9999px" }}>
+        <label htmlFor={inputId} style={{ position: "absolute", left: "-9999px" }}>
           Message Maya
         </label>
         <input
-          id="maya-input"
+          id={inputId}
           className="maya-input"
           placeholder="Describe the issue (noise, light, leak, no-start...)"
           value={input}
