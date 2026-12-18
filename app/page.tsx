@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import MayaChat from "./components/MayaChat";
+import MayaAvatar from "./components/MayaAvatar";
+import MayaWidget from "./components/MayaWidget";
 
 const PHONE_DISPLAY = "(702) 647-1920";
 const PHONE_TEL = "+17026471920";
@@ -175,6 +177,7 @@ function VehicleAnatomy({
 export default function Home() {
   const [solid, setSolid] = useState(false);
   const [section, setSection] = useState("");
+  const [mayaTalking, setMayaTalking] = useState(false);
   const [active, setActive] = useState<SystemKey>("engine");
   const [form, setForm] = useState({
     name: "", phone: "", vehicle: "", service: "General diagnosis", message: "",
@@ -451,10 +454,10 @@ export default function Home() {
 
             <div className="maya-shell" aria-label="Maya service advisor">
               <div className="maya-shell-head">
-                <div className="title">Maya / Service Intake</div>
+                <div className="title"><MayaAvatar talking={mayaTalking} size={40} /> Maya / Service Intake</div>
                 <div className="status">Available online</div>
               </div>
-              <MayaChat />
+              <MayaChat onTalkingChange={setMayaTalking} />
             </div>
           </div>
         </section>
@@ -584,6 +587,8 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <MayaWidget />
 
       <div className="mobile-bar" aria-label="Quick actions">
         <a href={`tel:${PHONE_TEL}`}>Call</a>
