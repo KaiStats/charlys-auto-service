@@ -117,8 +117,14 @@ const SYSTEM_SPOTS: Record<SystemKey, [number, number]> = {
   diagnostics: [54, 41.5],
 };
 
-// Per-system renders replace the shared cutaway as they are generated.
-const SYSTEM_RENDERS: Partial<Record<SystemKey, string>> = {};
+// One illustrative cutaway per system, all shot from the same camera so they crossfade cleanly.
+const SYSTEM_RENDERS: Record<SystemKey, string> = {
+  engine: "cutaway",
+  transmission: "transmission",
+  suspension: "suspension",
+  climate: "climate",
+  diagnostics: "diagnostics",
+};
 
 function VehicleAnatomy({
   active,
@@ -128,19 +134,23 @@ function VehicleAnatomy({
   onSelect: (k: SystemKey) => void;
 }) {
   const [fx, fy] = SYSTEM_SPOTS[active];
-  const render = SYSTEM_RENDERS[active];
   return (
     <div className="anatomy-stage" style={{ "--fx": `${fx}%`, "--fy": `${fy}%` } as React.CSSProperties}>
-      <img
-        src={render ?? "/images/systems/cutaway-1600.webp"}
-        srcSet={render ? undefined : "/images/systems/cutaway-960.webp 960w, /images/systems/cutaway-1600.webp 1600w"}
-        sizes="(max-width: 1180px) 100vw, 60vw"
-        width={1600}
-        height={900}
-        loading="lazy"
-        decoding="async"
-        alt="Illustrative 3D cutaway render of a coupe showing its engine, drivetrain, suspension and climate components"
-      />
+      {(Object.keys(SYSTEMS) as SystemKey[]).map((k) => (
+        <img
+          key={k}
+          className={active === k ? "on" : undefined}
+          src={`/images/systems/${SYSTEM_RENDERS[k]}-1600.webp`}
+          srcSet={`/images/systems/${SYSTEM_RENDERS[k]}-960.webp 960w, /images/systems/${SYSTEM_RENDERS[k]}-1600.webp 1600w`}
+          sizes="(max-width: 1180px) 100vw, 60vw"
+          width={1600}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          alt={active === k ? `Illustrative 3D cutaway render of a coupe with the ${SYSTEMS[k].name.toLowerCase()} system highlighted` : ""}
+          aria-hidden={active === k ? undefined : true}
+        />
+      ))}
       <div className="stage-focus" aria-hidden="true" />
       {(Object.keys(SYSTEMS) as SystemKey[]).map((k) => (
         <button

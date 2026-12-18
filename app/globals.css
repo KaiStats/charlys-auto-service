@@ -328,12 +328,16 @@ ul { padding: 0; list-style: none; }
 }
 .anatomy-stage img {
   width: 100%; height: auto;
+  opacity: 0;
+  transition: opacity 550ms ease;
   /* Feather the render into the panel so no rectangle edge shows */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 86%, transparent);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(180deg, transparent, #000 12%, #000 86%, transparent);
   mask-composite: intersect;
 }
+.anatomy-stage img + img { position: absolute; inset: 0; }
+.anatomy-stage img.on { opacity: 1; }
 /* Dims everything except the selected system */
 .stage-focus {
   position: absolute; inset: 0; pointer-events: none;
