@@ -1,31 +1,38 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+
+import { useEffect, useRef, useState } from "react";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const INITIAL: Msg[] = [
-  {
-    role: "assistant",
-    content:
-      "Hi! I'm Maya with Charly's Auto Service. What can I help you with today?",
-  },
+const STARTERS = [
+  "My check engine light is on.",
+  "My car won’t start.",
+  "My A/C isn’t blowing cold.",
+  "I need an oil change.",
 ];
 
 export default function MayaChat() {
-  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<Msg[]>([
+    {
+      role: "assistant",
+      content:
+        "I’m Maya, the service intake assistant for Charly’s Auto Service. What’s going on with your vehicle?",
+    },
+  ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<Msg[]>(INITIAL);
+  const [error, setError] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, loading, open]);
+  }, [messages, loading]);
 
-  async function send() {
-    const text = input.trim();
-    if (!text || loading) return;
-    const next: Msg[] = [...messages, { role: "user", content: text }];
+  async function send(text: string) {
+    const content = text.trim();
+    if (!content || loading) return;
+    setError(null);
+    const next: Msg[] = [...messages, { role: "user", content }];
     setMessages(next);
     setInput("");
     setLoading(true);
@@ -35,65 +42,72 @@ export default function MayaChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data?.error || "Unable to reach Maya.");
       const reply =
-        typeof data.reply === "string"
+        typeof data?.reply === "string" && data.reply.trim()
           ? data.reply
-          : "Sorry, something went wrong. Please call us directly.";
+          : "Thanks — please call (702) 647-1920 and we’ll help you right away.";
       setMessages([...next, { role: "assistant", content: reply }]);
-    } catch {
-      setMessages([
-        ...next,
-        {
-          role: "assistant",
-          content: "Sorry, I couldn't connect. Please call us at (702) 647-1920.",
-        },
-      ]);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="maya-wrap" aria-live="polite">
-      {open && (
-        <div className="maya-panel" role="dialog" aria-label="Chat with Maya">
-          <div className="maya-header">
-            <div>
-              <div className="maya-title">Maya</div>
-              <div className="maya-sub">Charly’s Auto Service · Las Vegas</div>
-            </div>
-            <button className="maya-close" onClick={() => setOpen(false)} aria-label="Close chat">
-              ✕
+    <div className="maya-chat">
+      <div className="maya-messages" ref={listRef} aria-live="polite" aria-label="Conversation with Maya">
+        {messages.map((m, i) => (
+          <div key={i} className={`msg ${m.role === "user" ? "msg-user" : "msg-maya"}`}>
+            <span className="msg-label">{m.role === "user" ? "You" : "Maya"}</span>
+            {m.content}
+          </div>
+        ))}
+        {loading && (
+          <div className="msg msg-maya">
+            <span className="msg-label">Maya</span>
+            Typing…
+          </div>
+        )}
+      </div>
+
+      {messages.length <= 2 && (
+        <div className="maya-starters" aria-label="Suggested messages">
+          {STARTERS.map((s) => (
+            <button key={s} type="button" className="starter" onClick={() => send(s)}>
+              {s}
             </button>
-          </div>
-          <div className="maya-list" ref={listRef}>
-            {messages.map((m, i) => (
-              <div key={i} className={`maya-msg ${m.role === "user" ? "user" : "assistant"}`}>
-                {m.content}
-              </div>
-            ))}
-            {loading && <div className="maya-msg assistant muted">Maya is typing…</div>}
-          </div>
-          <div className="maya-inputrow">
-            <input
-              className="maya-input"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && send()}
-              placeholder="Type a message..."
-              aria-label="Message Maya"
-              disabled={loading}
-            />
-            <button className="maya-send" onClick={send} disabled={loading || !input.trim()}>
-              Send
-            </button>
-          </div>
+          ))}
         </div>
       )}
-      <button className="maya-fab" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="maya-chat">
-        {open ? "Close" : "Chat with Maya"}
-      </button>
+
+      {error && <div className="maya-error" role="alert">{error} You can also call (702) 647-1920.</div>}
+
+      <form
+        className="maya-input-row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          send(input);
+        }}
+      >
+        <label htmlFor="maya-input" style={{ position: "absolute", left: "-9999px" }}>
+          Message Maya
+        </label>
+        <input
+          id="maya-input"
+          className="maya-input"
+          placeholder="Describe the issue (noise, light, leak, no-start...)"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          disabled={loading}
+          autoComplete="off"
+        />
+        <button className="maya-send" type="submit" disabled={loading || !input.trim()}>
+          Send
+        </button>
+      </form>
     </div>
   );
 }

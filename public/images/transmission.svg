@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Transmission repair and leak inspection diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101a2b"/><stop offset="100%" stop-color="#1b2b43"/></linearGradient>
+    <style>
+      .title{font:700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f8fafc}
+      .sub{font:500 22px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f59e0b}
+      .label{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#eaf2fb}
+      .small{font:400 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#9fb0c7}
+      .tag{font:700 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="720" rx="18" fill="none" stroke="#2a3d5c" stroke-width="2"/>
+  <text x="70" y="95" class="sub">CHARLY'S AUTO SERVICE</text>
+  <text x="70" y="145" class="title">Transmission Repair &amp; Leak Inspection</text>
+  <text x="70" y="180" class="small">Automatic/manual service • Fluid leaks • Slipping • Shifting issues</text>
+
+  <!-- transmission housing -->
+  <g transform="translate(220,260)">
+    <path d="M80 80 L260 60 L620 90 L700 140 L700 260 L620 320 L260 350 L80 320 L40 250 L40 150 Z" fill="#7b8794" stroke="#d1d5db" stroke-width="3"/>
+    <path d="M120 120 L270 100 L580 125 L640 165 L640 245 L580 290 L270 315 L120 290 Z" fill="#5f6b78" stroke="#aeb7c2" stroke-width="2"/>
+    <!-- bell housing -->
+    <ellipse cx="60" cy="200" rx="70" ry="120" fill="#6b7280" stroke="#d1d5db" stroke-width="3"/>
+    <ellipse cx="60" cy="200" rx="40" ry="78" fill="#374151" stroke="#9ca3af" stroke-width="2"/>
+    <!-- tail shaft -->
+    <rect x="700" y="170" width="140" height="60" rx="10" fill="#6b7280" stroke="#d1d5db" stroke-width="2"/>
+    <rect x="840" y="182" width="60" height="36" rx="6" fill="#4b5563" stroke="#9ca3af"/>
+    <!-- pan -->
+    <path d="M260 320 L560 300 L520 390 L300 400 Z" fill="#4b5563" stroke="#9ca3af" stroke-width="2"/>
+    <!-- bolts -->
+    <g fill="#d1d5db">
+      <circle cx="290" cy="335" r="5"/><circle cx="340" cy="330" r="5"/><circle cx="390" cy="327" r="5"/><circle cx="440" cy="325" r="5"/><circle cx="490" cy="322" r="5"/>
+    </g>
+    <!-- cooler lines -->
+    <path d="M560 130 C620 100, 700 80, 760 90" fill="none" stroke="#60a5fa" stroke-width="6"/>
+    <path d="M590 150 C650 130, 710 120, 760 130" fill="none" stroke="#ef4444" stroke-width="6"/>
+    <!-- selector -->
+    <rect x="300" y="40" width="24" height="60" rx="4" fill="#9ca3af" stroke="#e5e7eb"/>
+    <circle cx="312" cy="35" r="14" fill="#9ca3af" stroke="#e5e7eb"/>
+  </g>
+
+  <!-- leak drops -->
+  <g fill="#ef4444">
+    <path d="M620 660c0 18-14 32-32 32s-32-14-32-32c0-22 32-56 32-56s32 34 32 56z"/>
+    <path d="M700 700c0 12-9 22-22 22s-22-10-22-22c0-15 22-38 22-38s22 23 22 38z" opacity=".8"/>
+  </g>
+
+  <!-- callouts -->
+  <g stroke="#f59e0b" stroke-width="2.5">
+    <line x1="300" y1="450" x2="220" y2="540"/><circle cx="300" cy="450" r="4" fill="#f59e0b"/>
+    <line x1="560" y1="560" x2="560" y2="640"/><circle cx="560" cy="560" r="4" fill="#f59e0b"/>
+    <line x1="860" y1="390" x2="980" y2="390"/><circle cx="860" cy="390" r="4" fill="#f59e0b"/>
+    <line x1="760" y1="300" x2="860" y2="240"/><circle cx="760" cy="300" r="4" fill="#f59e0b"/>
+  </g>
+  <g>
+    <rect x="90" y="540" width="190" height="38" rx="8" fill="#f59e0b"/><text x="185" y="565" text-anchor="middle" class="tag">BELL HOUSING</text>
+    <rect x="450" y="645" width="220" height="38" rx="8" fill="#f59e0b"/><text x="560" y="670" text-anchor="middle" class="tag">LEAK INSPECTION</text>
+    <rect x="980" y="370" width="150" height="38" rx="8" fill="#f59e0b"/><text x="1055" y="395" text-anchor="middle" class="tag">DRIVE SHAFT</text>
+    <rect x="860" y="215" width="170" height="38" rx="8" fill="#f59e0b"/><text x="945" y="240" text-anchor="middle" class="tag">FLUID LINES</text>
+  </g>
+
+  <g transform="translate(70,700)">
+    <rect x="0" y="0" width="300" height="44" rx="8" fill="#17243a" stroke="#2f4568"/>
+    <text x="150" y="28" text-anchor="middle" class="label">Transmission Repair</text>
+    <rect x="320" y="0" width="300" height="44" rx="8" fill="#17243a" stroke="#2f4568"/>
+    <text x="470" y="28" text-anchor="middle" class="label">Leak Inspection</text>
+    <rect x="640" y="0" width="300" height="44" rx="8" fill="#17243a" stroke="#2f4568"/>
+    <text x="790" y="28" text-anchor="middle" class="label">Shifting / Slipping</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Electrical and diagnostics diagram">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101a2b"/><stop offset="100%" stop-color="#1b2b43"/></linearGradient>
+    <style>
+      .title{font:700 44px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f8fafc}
+      .sub{font:500 22px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#f59e0b}
+      .label{font:600 18px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#eaf2fb}
+      .small{font:400 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#9fb0c7}
+      .tag{font:700 16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#111}
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="40" y="40" width="1120" height="720" rx="18" fill="none" stroke="#2a3d5c" stroke-width="2"/>
+  <text x="70" y="95" class="sub">CHARLY'S AUTO SERVICE</text>
+  <text x="70" y="145" class="title">Electrical, Lights &amp; Diagnostics</text>
+  <text x="70" y="180" class="small">Check engine light • No-start • Battery/charging • Lights • Scanning</text>
+
+  <!-- battery -->
+  <g transform="translate(180,300)">
+    <rect x="0" y="40" width="260" height="160" rx="10" fill="#1f2937" stroke="#9ca3af" stroke-width="3"/>
+    <rect x="30" y="10" width="50" height="30" rx="4" fill="#ef4444"/>
+    <rect x="180" y="10" width="50" height="30" rx="4" fill="#3b82f6"/>
+    <text x="55" y="32" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">+</text>
+    <text x="205" y="34" text-anchor="middle" font-size="28" font-weight="700" fill="#fff">−</text>
+    <rect x="70" y="80" width="120" height="80" rx="6" fill="#374151" stroke="#6b7280"/>
+    <text x="130" y="125" text-anchor="middle" class="label">BATTERY</text>
+    <text x="130" y="148" text-anchor="middle" class="small">12V</text>
+  </g>
+
+  <!-- OBD scanner -->
+  <g transform="translate(560,260)">
+    <rect x="40" y="120" width="180" height="260" rx="18" fill="#374151" stroke="#9ca3af" stroke-width="3"/>
+    <rect x="60" y="145" width="140" height="100" rx="6" fill="#0b3b2e" stroke="#34d399" stroke-width="2"/>
+    <text x="130" y="185" text-anchor="middle" font-size="16" font-weight="700" fill="#34d399" font-family="monospace">CHECK</text>
+    <text x="130" y="210" text-anchor="middle" font-size="16" font-weight="700" fill="#34d399" font-family="monospace">ENGINE</text>
+    <text x="130" y="235" text-anchor="middle" font-size="13" fill="#86efac" font-family="monospace">P0300 SCAN...</text>
+    <g fill="#6b7280" stroke="#9ca3af">
+      <rect x="75" y="270" width="35" height="25" rx="4"/><rect x="115" y="270" width="35" height="25" rx="4"/><rect x="155" y="270" width="35" height="25" rx="4"/>
+      <rect x="75" y="305" width="35" height="25" rx="4"/><rect x="115" y="305" width="35" height="25" rx="4"/><rect x="155" y="305" width="35" height="25" rx="4"/>
+    </g>
+    <path d="M130 380 L130 440" stroke="#4b5563" stroke-width="10"/>
+    <path d="M110 440 L150 440 L160 470 L100 470 Z" fill="#1f2937" stroke="#9ca3af" stroke-width="2"/>
+    <text x="130" y="520" text-anchor="middle" class="label">OBD-II Scanner</text>
+  </g>
+
+  <!-- check engine icon -->
+  <g transform="translate(860,280)">
+    <path d="M120 40 L260 40 L300 100 L280 200 L240 240 L140 240 L100 200 L80 100 Z" fill="#f59e0b" stroke="#fcd34d" stroke-width="3"/>
+    <path d="M150 90 L210 90 L230 130 L210 170 L150 170 L130 130 Z" fill="none" stroke="#78350f" stroke-width="6"/>
+    <rect x="175" y="150" width="10" height="35" rx="2" fill="#78350f"/>
+    <path d="M140 185 L160 200 L220 200 L240 185" fill="none" stroke="#78350f" stroke-width="6"/>
+    <text x="190" y="290" text-anchor="middle" class="label">Check Engine</text>
+    <text x="190" y="315" text-anchor="middle" class="small">Light diagnosis</text>
+  </g>
+
+  <!-- wiring lines -->
+  <path d="M440 420 C500 420, 520 420, 560 420" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 6"/>
+  <path d="M780 420 C820 420, 840 400, 860 380" fill="none" stroke="#f59e0b" stroke-width="4" stroke-dasharray="8 6"/>
+
+  <!-- services list -->
+  <g transform="translate(70,610)">
+    <rect x="0" y="0" width="240" height="44" rx="8" fill="#17243a" stroke="#2f4568"/><text x="120" y="28" text-anchor="middle" class="label">No-Start Diagnosis</text>
+    <rect x="260" y="0" width="200" height="44" rx="8" fill="#17243a" stroke="#2f4568"/><text x="360" y="28" text-anchor="middle" class="label">Auto Light Repair</text>
+    <rect x="480" y="0" width="220" height="44" rx="8" fill="#17243a" stroke="#2f4568"/><text x="590" y="28" text-anchor="middle" class="label">Electrical Systems</text>
+    <rect x="720" y="0" width="200" height="44" rx="8" fill="#17243a" stroke="#2f4568"/><text x="820" y="28" text-anchor="middle" class="label">Oil Light Diag.</text>
+  </g>
+</svg>
