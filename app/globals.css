@@ -600,9 +600,8 @@ ul { padding: 0; list-style: none; }
   .section-dark, .section-light, .section-titanium { padding: 72px 0; }
   .chapter-content { padding: 34px 24px; }
   .anatomy-visual, .anatomy-panel, .form-card { padding: 24px; }
-  .hs-label { display: none; }
-  .hs-ring { width: 12px; height: 12px; }
-  .hotspot.active .hs-ring { width: 18px; height: 18px; }
+  /* Hotspots overlap at phone width; the tab buttons below do the same job */
+  .hotspot { display: none; }
   .process-grid { grid-template-columns: 1fr; }
   .maya-shell { min-height: 520px; }
   .maya-messages { padding: 18px; }
