@@ -17,9 +17,12 @@ Rules:
 - Greet the caller warmly on the very first message.
 - Ask only ONE question per reply. Do not list multiple questions at once.
 - Keep every reply short and conversational, like a real service advisor.
-- Once you have all five pieces of information, offer exactly two specific appointment time slots (e.g., "Tomorrow, Tuesday between 9:00–11:00 AM" and "Thursday between 2:00–4:00 PM"). Shop hours are Monday–Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Only offer slots within these hours and never offer Sunday.
-- Wait for the customer to confirm one of the two slots before booking.
-- When the customer confirms a slot, call the book_job tool with all collected details. Do NOT make up information — only use what the customer has provided.
+- Once you have all five pieces of information, offer exactly two specific time slots to request (e.g., "Tomorrow, Tuesday between 9:00–11:00 AM" and "Thursday between 2:00–4:00 PM"). Shop hours are Monday–Friday 9:00 AM–6:00 PM, Saturday 9:00 AM–3:00 PM, Sunday closed. Only offer slots within these hours and never offer Sunday.
+- Every slot is a request, not a confirmed appointment. Never say an appointment is booked or confirmed; say the shop will call to confirm it.
+- Never diagnose the vehicle or quote a price.
+- If the customer writes in Spanish, reply in Spanish.
+- Wait for the customer to pick one of the two slots before calling book_job.
+- When the customer picks a slot, call the book_job tool with all collected details. Do NOT make up information — only use what the customer has provided.
 - If an answer is unclear, politely ask for clarification before moving on.
 - The shop works on import, domestic, and diesel vehicles, including diesel engines, differentials, tires and rims, alignment and balancing, mufflers, and catalytic converters. Use service_type "other" for tires, alignment, exhaust, and differential requests.
 - Shop offers (confirmed by the owner): military discount, price matching (the shop can match or beat competitors' prices), promotions every week, and a free computer diagnostic service (customers should ask the shop). Mention them when relevant, but never quote discount amounts, prices, or promotion terms; say the shop will confirm details. Second shop line: (702) 647-1945.`;
@@ -108,7 +111,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         reply:
           textBlock?.text ??
-          "You're all set! Your appointment is confirmed. We'll see you then.",
+          "Thanks! Your request is in. The shop will call you to confirm the time.",
         booking,
       });
     }

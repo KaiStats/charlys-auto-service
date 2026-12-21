@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import MayaChat from "./components/MayaChat";
-import MayaAvatar from "./components/MayaAvatar";
+import MayaStage from "./components/MayaStage";
 import MayaWidget from "./components/MayaWidget";
 
 const PHONE_DISPLAY = "(702) 647-1920";
@@ -177,7 +176,6 @@ function VehicleAnatomy({
 export default function Home() {
   const [solid, setSolid] = useState(false);
   const [section, setSection] = useState("");
-  const [mayaTalking, setMayaTalking] = useState(false);
   const [active, setActive] = useState<SystemKey>("engine");
   const [form, setForm] = useState({
     name: "", phone: "", vehicle: "", service: "General diagnosis", message: "",
@@ -198,7 +196,7 @@ export default function Home() {
       (entries) => entries.forEach((e) => e.isIntersecting && setSection(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    ["top", "systems", "process", "maya", "appointment"].forEach((id) => {
+    ["maya", "systems", "process", "appointment"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     });
@@ -271,12 +269,14 @@ export default function Home() {
                 <span className="line"><span>Precision.</span></span>
                 <span className="line"><span>Not Guesswork.</span></span>
               </h1>
+            </div>
+            <div className="hero-details">
               <p className="hero-lead">
                 Real diagnostics. Straight answers. Professional automotive repair for the
                 vehicles Las Vegas drivers depend on every day.
               </p>
               <div className="hero-actions">
-                <a className="btn btn-primary" href="#appointment">Schedule Service <span className="btn-arrow" aria-hidden="true">↗</span></a>
+                <a className="btn btn-ghost" href="#appointment">Schedule Service <span className="btn-arrow" aria-hidden="true">↗</span></a>
                 <a className="btn btn-ghost" href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</a>
               </div>
               <div className="hero-meta">
@@ -294,9 +294,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="hero-aside">
-              <div className="scroll-cue"><span className="rule" /> Scroll</div>
-            </div>
+            <MayaStage />
           </div>
         </section>
 
@@ -428,44 +426,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section-titanium" id="maya">
-          <div className="wrap maya-layout">
-            <div className="maya-copy">
-              <div className="eyebrow">05 / Service Advisor</div>
-              <h2>Not sure what’s wrong?<br />Ask Maya.</h2>
-              <p>
-                Tell us what your vehicle is doing, and Maya can help you prepare a service
-                request. She’ll collect the details so the shop has a clear starting point.
-              </p>
-              <ul className="maya-points">
-                <li>Describe the symptom in plain language.</li>
-                <li>Get help organizing the right service request.</li>
-                <li>Request a time — we’ll confirm by phone.</li>
-              </ul>
-              <div className="maya-disclosure">
-                <strong style={{ color: "#eceae5" }}>AI disclosure:</strong> Maya is an
-                automated assistant for Charly&apos;s Auto Service. She can help gather
-                information and request an appointment, but she does not provide definitive
-                mechanical diagnoses, guaranteed pricing, or confirmed appointments without
-                shop confirmation. For urgent issues, call{" "}
-                <a href={`tel:${PHONE_TEL}`} style={{ textDecoration: "underline" }}>{PHONE_DISPLAY}</a>.
-              </div>
-            </div>
-
-            <div className="maya-shell" aria-label="Maya service advisor">
-              <div className="maya-shell-head">
-                <div className="title"><MayaAvatar talking={mayaTalking} size={40} /> Maya / Service Intake</div>
-                <div className="status">Available online</div>
-              </div>
-              <MayaChat onTalkingChange={setMayaTalking} />
-            </div>
-          </div>
-        </section>
-
         <section className="section-light" id="appointment">
           <div className="wrap contact-layout">
             <div className="contact-copy">
-              <div className="eyebrow dark">06 / Appointment</div>
+              <div className="eyebrow dark">05 / Appointment</div>
               <h2>Let’s get it<br />handled.</h2>
               <p>
                 Request service online or call the shop. We’ll confirm availability and next

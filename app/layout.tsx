@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
+import MayaProvider from "./components/MayaProvider";
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
@@ -39,7 +40,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <MayaProvider>{children}</MayaProvider>
+      </body>
     </html>
   );
 }

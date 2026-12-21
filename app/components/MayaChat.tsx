@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-
-type Msg = { role: "user" | "assistant"; content: string };
+import { useEffect, useId, useRef } from "react";
+import { GREETING, useMaya } from "./MayaProvider";
 
 const STARTERS = [
   "My check engine light is on.",
@@ -11,71 +10,21 @@ const STARTERS = [
   "I need an oil change.",
 ];
 
-// Roughly how long Maya's avatar keeps "talking" after a reply lands.
-const TALK_MS_PER_CHAR = 30;
-const TALK_MAX_MS = 4000;
-
-export default function MayaChat({ onTalkingChange }: { onTalkingChange?: (talking: boolean) => void }) {
+/** Transcript, starter questions and composer. Rendered by both Maya surfaces. */
+export default function MayaChat() {
   const inputId = useId();
-  const [talking, setTalking] = useState(false);
-  const [messages, setMessages] = useState<Msg[]>([
-    {
-      role: "assistant",
-      content:
-        "I’m Maya, the service intake assistant for Charly’s Auto Service. What’s going on with your vehicle?",
-    },
-  ]);
-  const [input, setInput] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { messages, input, setInput, loading, error, requested, send } = useMaya();
   const listRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => onTalkingChange?.(talking || loading), [talking, loading, onTalkingChange]);
-
-  useEffect(() => {
-    if (!talking) return;
-    const last = messages[messages.length - 1]?.content ?? "";
-    const t = setTimeout(() => setTalking(false), Math.min(last.length * TALK_MS_PER_CHAR, TALK_MAX_MS));
-    return () => clearTimeout(t);
-  }, [talking, messages]);
+  const transcript = [{ role: "assistant" as const, content: GREETING }, ...messages];
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, loading]);
-
-  async function send(text: string) {
-    const content = text.trim();
-    if (!content || loading) return;
-    setError(null);
-    const next: Msg[] = [...messages, { role: "user", content }];
-    setMessages(next);
-    setInput("");
-    setLoading(true);
-    try {
-      const res = await fetch("/api/intake", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: next }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error || "Unable to reach Maya.");
-      const reply =
-        typeof data?.reply === "string" && data.reply.trim()
-          ? data.reply
-          : "Thanks — please call (702) 647-1920 and we’ll help you right away.";
-      setMessages([...next, { role: "assistant", content: reply }]);
-      setTalking(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong.");
-    } finally {
-      setLoading(false);
-    }
-  }
+  }, [messages, loading, requested]);
 
   return (
     <div className="maya-chat">
       <div className="maya-messages" ref={listRef} aria-live="polite" aria-label="Conversation with Maya">
-        {messages.map((m, i) => (
+        {transcript.map((m, i) => (
           <div key={i} className={`msg ${m.role === "user" ? "msg-user" : "msg-maya"}`}>
             <span className="msg-label">{m.role === "user" ? "You" : "Maya"}</span>
             {m.content}
@@ -87,9 +36,14 @@ export default function MayaChat({ onTalkingChange }: { onTalkingChange?: (talki
             Typing…
           </div>
         )}
+        {requested && (
+          <div className="maya-requested" role="status">
+            Appointment request received. The shop will call you to confirm it.
+          </div>
+        )}
       </div>
 
-      {messages.length <= 2 && (
+      {messages.length === 0 && (
         <div className="maya-starters" aria-label="Suggested messages">
           {STARTERS.map((s) => (
             <button key={s} type="button" className="starter" onClick={() => send(s)}>
@@ -114,7 +68,7 @@ export default function MayaChat({ onTalkingChange }: { onTalkingChange?: (talki
         <input
           id={inputId}
           className="maya-input"
-          placeholder="Describe the issue (noise, light, leak, no-start...)"
+          placeholder="What’s your car doing?"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           disabled={loading}
