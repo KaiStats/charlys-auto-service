@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import MayaAvatar from "./MayaAvatar";
 import MayaChat from "./MayaChat";
+import { useMaya } from "./MayaProvider";
+import MayaVoiceButton from "./MayaVoiceButton";
 
-/** Floating Maya button + chat panel. Hidden while the on-page Maya section is in view. */
+/**
+ * Floating Maya button + chat panel. Steps aside while Maya is on stage in the hero, then
+ * carries the same conversation down the page.
+ */
 export default function MayaWidget() {
   const [open, setOpen] = useState(false);
-  const [talking, setTalking] = useState(false);
-  const [sectionVisible, setSectionVisible] = useState(false);
+  const { talking } = useMaya();
+  const [sectionVisible, setSectionVisible] = useState(true);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -40,13 +45,14 @@ export default function MayaWidget() {
             <MayaAvatar talking={talking} size={44} />
             <div>
               <div className="title">Maya</div>
-              <div className="sub">AI service assistant · Charly&apos;s Auto</div>
+              <div className="sub">AI assistant</div>
             </div>
+            <MayaVoiceButton />
             <button type="button" className="maya-close" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} aria-label="Close chat">
               ×
             </button>
           </div>
-          <MayaChat onTalkingChange={setTalking} />
+          <MayaChat />
         </div>
       )}
       <button
