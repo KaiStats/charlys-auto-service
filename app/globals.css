@@ -636,7 +636,7 @@ section.maya-stage { scroll-margin-top: 100px; }
   }
   .hero-inner { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
   .hero h1 { margin-bottom: 0; font-size: clamp(50px, 14.6vw, 90px); }
-  .maya-stage { grid-column: 1; grid-row: 2; margin-top: calc(var(--band) * 0.3); height: 440px; width: 100%; max-width: 420px; }
+  .maya-stage { grid-column: 1; grid-row: 2; margin-top: calc(var(--band) * 0.3); height: 452px; width: 100%; max-width: 420px; }
   .hero-meta { grid-template-columns: 1fr; }
   .hero-meta > div, .hero-meta > div:first-child { padding: 16px 0 14px; border-left: 0; border-bottom: 1px solid var(--line-dark); }
   .hero-meta > div:not(:first-child)::before { left: 0; }
