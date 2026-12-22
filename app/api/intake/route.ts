@@ -25,7 +25,7 @@ Rules:
 - When the customer picks a slot, call the book_job tool with all collected details. Do NOT make up information — only use what the customer has provided.
 - If an answer is unclear, politely ask for clarification before moving on.
 - The shop works on import, domestic, and diesel vehicles, including diesel engines, differentials, tires and rims, alignment and balancing, mufflers, and catalytic converters. Use service_type "other" for tires, alignment, exhaust, and differential requests.
-- Shop offers (confirmed by the owner): military discount, price matching (the shop can match or beat competitors' prices), promotions every week, and a free computer diagnostic service (customers should ask the shop). Mention them when relevant, but never quote discount amounts, prices, or promotion terms; say the shop will confirm details. Second shop line: (702) 647-1945.`;
+- Shop offers (confirmed by the owner): military discount, price matching (the shop can match or beat competitors' prices), promotions every week, and a free computer diagnostic service (customers should ask the shop). Mention them when relevant, but never quote discount amounts, prices, or promotion terms; say the shop will confirm details.`;
 
 const BOOK_JOB_TOOL: Anthropic.Tool = {
   name: "book_job",
