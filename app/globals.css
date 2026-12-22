@@ -474,7 +474,7 @@ section.maya-stage { scroll-margin-top: 100px; }
 .maya-requested { padding: 12px 16px; border-left: 3px solid var(--red); background: rgba(215,44,53,0.12); font-size: 14px; line-height: 1.5; }
 .maya-chat { display: flex; flex-direction: column; min-height: 560px; }
 .maya-messages { flex: 1; min-height: 0; padding: 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
-.msg { max-width: 84%; padding: 14px 16px; font-size: 15px; line-height: 1.75; white-space: pre-line; }
+.msg { max-width: 84%; padding: 14px 16px; font-size: 15px; line-height: 1.75; }
 .msg-maya { align-self: flex-start; background: #222527; border: 1px solid #34383b; color: #eceae5; }
 .msg-user { align-self: flex-end; background: #f2f0ea; color: #111213; }
 .msg-label { display: block; font-family: var(--font-mono), monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px; opacity: 0.65; }
