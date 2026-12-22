@@ -16,10 +16,10 @@ export default function MayaStage() {
   const current = done.indexOf(false);
 
   return (
-    <section className="maya-stage" id="maya" aria-labelledby="maya-title">
+    <section className={`maya-stage ${messages.length ? "is-chatting" : ""}`} id="maya" aria-labelledby="maya-title">
       <div className="maya-stage-head">
         <div className="maya-stage-copy">
-          <h2 id="maya-title">Talk to<br />Maya.</h2>
+          <h2 id="maya-title">Talk to Maya.</h2>
           <p>AI service assistant</p>
           <MayaVoiceButton />
         </div>
@@ -35,8 +35,7 @@ export default function MayaStage() {
       </ol>
       <MayaChat />
       <p className="maya-stage-note">
-        Maya is an automated assistant. She can’t diagnose your vehicle, guarantee a price, or confirm an
-        appointment; the shop does that by phone.
+        Maya is automated. She can’t diagnose, guarantee a price, or confirm a time; the shop does that by phone.
       </p>
     </section>
   );
