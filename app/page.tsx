@@ -6,8 +6,6 @@ import MayaWidget from "./components/MayaWidget";
 
 const PHONE_DISPLAY = "(702) 647-1920";
 const PHONE_TEL = "+17026471920";
-const PHONE2_DISPLAY = "(702) 647-1945";
-const PHONE2_TEL = "+17026471945";
 const ADDRESS = "1498 N Nellis Blvd #100, Las Vegas, NV 89110";
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Charly%27s+Auto+Service+1498+N+Nellis+Blvd+%23100+Las+Vegas+NV+89110";
@@ -439,7 +437,7 @@ export default function Home() {
               <div className="contact-details">
                 <div className="contact-row">
                   <div className="k">Phone</div>
-                  <div className="v"><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a><br /><a href={`tel:${PHONE2_TEL}`}>{PHONE2_DISPLAY}</a></div>
+                  <div className="v"><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></div>
                 </div>
                 <div className="contact-row">
                   <div className="k">Address</div>
@@ -536,8 +534,7 @@ export default function Home() {
             <div className="footer-brand">Charly&apos;s <span>Auto Service</span></div>
             <div style={{ marginTop: 10, fontSize: 13, color: "#8f9295", lineHeight: 1.8 }}>
               {ADDRESS}<br />
-              <a href={`tel:${PHONE_TEL}`} style={{ color: "#c9cbcd" }}>{PHONE_DISPLAY}</a>{" · "}
-              <a href={`tel:${PHONE2_TEL}`} style={{ color: "#c9cbcd" }}>{PHONE2_DISPLAY}</a>
+              <a href={`tel:${PHONE_TEL}`} style={{ color: "#c9cbcd" }}>{PHONE_DISPLAY}</a>
             </div>
           </div>
           <div className="footer-meta">
