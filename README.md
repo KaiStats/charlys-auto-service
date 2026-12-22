@@ -27,6 +27,21 @@ Open http://localhost:3000.
 2. In Vercel, set env var `ANTHROPIC_API_KEY` (server-side only, never `NEXT_PUBLIC_`).
 3. Deploy.
 
+## Maya's usage limits
+
+`lib/usage.ts` caps how much Maya can spend. Counts live in Supabase (`maya_usage`, migration `20261222000000_maya_usage.sql`) and reset on Las Vegas time. If Supabase can't be reached, each server instance keeps its own count until it can. To change a limit, set its variable in Vercel and redeploy.
+
+| Variable | Default | Limits |
+| --- | --- | --- |
+| `MAYA_CHAT_VISITOR_DAILY` | 40 | replies per visitor per day |
+| `MAYA_CHAT_DAILY` | 150 | replies per day, whole site |
+| `MAYA_CHAT_MONTHLY` | 1000 | replies per month, whole site (about 100 chats) |
+| `MAYA_VOICE_VISITOR_DAILY` | 20 | spoken lines per visitor per day |
+| `MAYA_VOICE_DAILY` | 60 | spoken lines per day, whole site |
+| `MAYA_VOICE_MONTHLY` | 300 | spoken lines per month, whole site |
+
+At a chat limit Maya gives the visitor the shop's phone number. At a voice limit she carries on in text.
+
 ## TODO before going live (real data)
 
 - [ ] Replace phone number (`(702) 555-0123` / `+17025550123`) in `app/page.tsx` and `app/components/MayaChat.tsx`.
@@ -38,7 +53,6 @@ Open http://localhost:3000.
 - [ ] Add real review link/quotes; update JSON-LD `url`.
 - [ ] Replace in-memory bookings with Supabase Postgres + RLS.
 - [ ] Add Sentry on API/client error paths.
-- [ ] Add rate limiting on `/api/intake` (Upstash/Vercel KV) before public traffic.
 
 ## Maya spec (implemented)
 

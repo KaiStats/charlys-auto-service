@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { saveBooking, BookingInput } from "@/lib/bookings";
+import { sameOrigin, takeUsage } from "@/lib/usage";
 
 const anthropic = new Anthropic();
 
@@ -83,7 +84,6 @@ function isValidMessages(value: unknown): value is IncomingMessage[] {
   return (
     Array.isArray(value) &&
     value.length > 0 &&
-    value.length <= 40 &&
     value.every(
       (m) =>
         typeof m === "object" &&
@@ -96,13 +96,29 @@ function isValidMessages(value: unknown): value is IncomingMessage[] {
   );
 }
 
+// Every reply resends the whole conversation, so its length sets what one reply can cost.
+const MAX_MESSAGES = 40;
+const MAX_TOTAL_CHARS = 12_000;
+
+const PHONE = "(702) 647-1920";
+const LIMIT_REPLY = `Thanks for reaching out! I’m not able to take more messages here right now. Please call the shop at ${PHONE}, or use the request form on this page, and they’ll take care of you.`;
+const LONG_CHAT_REPLY = `We’ve covered a lot, and this chat has reached its length limit. Please call the shop at ${PHONE} to finish up. They’ll be glad to help.`;
+
+/** Maya says this instead of asking Claude, so it costs nothing. */
+const closing = (reply: string) => NextResponse.json({ reply, limited: true }, { status: 429 });
+
 export async function POST(req: NextRequest) {
   try {
+    if (!sameOrigin(req)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const body = await req.json();
     const rawMessages: unknown = body?.messages;
     if (!isValidMessages(rawMessages)) {
       return NextResponse.json({ error: "Invalid messages payload" }, { status: 400 });
     }
+    if (rawMessages.length > MAX_MESSAGES || rawMessages.reduce((n, m) => n + m.content.length, 0) > MAX_TOTAL_CHARS) {
+      return closing(LONG_CHAT_REPLY);
+    }
+    if ((await takeUsage(req, "chat")) !== "ok") return closing(LIMIT_REPLY);
     const messages: Anthropic.MessageParam[] = rawMessages.map((m) => ({
       role: m.role,
       content: m.content,
