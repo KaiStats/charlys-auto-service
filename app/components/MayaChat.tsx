@@ -4,10 +4,10 @@ import { useEffect, useId, useRef } from "react";
 import { GREETING, useMaya } from "./MayaProvider";
 
 const STARTERS = [
-  "My check engine light is on.",
-  "My car won’t start.",
-  "My A/C isn’t blowing cold.",
-  "I need an oil change.",
+  { label: "Check engine light", text: "My check engine light is on." },
+  { label: "Won’t start", text: "My car won’t start." },
+  { label: "A/C not cold", text: "My A/C isn’t blowing cold." },
+  { label: "Oil change", text: "I need an oil change." },
 ];
 
 /** Transcript, starter questions and composer. Rendered by both Maya surfaces. */
@@ -46,8 +46,8 @@ export default function MayaChat() {
       {messages.length === 0 && (
         <div className="maya-starters" aria-label="Suggested messages">
           {STARTERS.map((s) => (
-            <button key={s} type="button" className="starter" onClick={() => send(s)}>
-              {s}
+            <button key={s.label} type="button" className="starter" onClick={() => send(s.text)}>
+              {s.label}
             </button>
           ))}
         </div>
