@@ -42,7 +42,7 @@ export default function MayaProvider({ children }: { children: ReactNode }) {
   const [requested, setRequested] = useState(false);
   const [mouthing, setMouthing] = useState(false);
   const [voiceOn, setVoiceOn] = useState(false);
-  const { available, speaking, say, stop } = useMayaVoice();
+  const { available, speaking, unlock, say, stop } = useMayaVoice();
   const talkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const mouthe = useCallback((text: string) => {
@@ -64,6 +64,7 @@ export default function MayaProvider({ children }: { children: ReactNode }) {
     const on = !voiceOn;
     setVoiceOn(on);
     if (!on) return stop();
+    unlock();
     const last = messages.filter((m) => m.role === "assistant").pop();
     say(last?.content ?? GREETING);
   }
@@ -91,7 +92,7 @@ export default function MayaProvider({ children }: { children: ReactNode }) {
           : "Thanks — please call (702) 647-1920 and we’ll help you right away.";
       setMessages([...next, { role: "assistant", content: reply }]);
       if (data?.booking) setRequested(true);
-      if (voiceOn) say(reply);
+      if (voiceOn && available) say(reply);
       else mouthe(reply);
     } catch (err) {
       // Never leave an unanswered message in the history; hand the words back to retry.

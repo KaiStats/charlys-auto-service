@@ -5,7 +5,7 @@ A Next.js site for **Charly's Auto Services (Las Vegas, NV)**, reverse-engineere
 ## What's included
 
 - **Marketing site** (`app/page.tsx`): hero, services (mapped from Yelp listing), trust/why-us, reviews, contact, mobile call/directions bar, local-business JSON-LD.
-- **Maya, the star of the homepage** (`app/components/`): `MayaStage` puts her mascot, voice button and live chat in the hero; `MayaWidget` follows the visitor down the page with the same conversation (`MayaProvider`). Voice is opt-in and uses only voices installed on the visitor's device.
+- **Maya, the star of the homepage** (`app/components/`): `MayaStage` puts her mascot, voice button and live chat in the hero; `MayaWidget` follows the visitor down the page with the same conversation (`MayaProvider`). Voice is opt-in: `/api/voice` has ElevenLabs read her replies aloud (voice "Eryn"), and the button stays hidden until `ELEVENLABS_API_KEY` is set.
 - **Maya intake API** (`app/api/intake/route.ts`): Claude `claude-sonnet-4-6` + tool use (`book_job`). Collects service type, urgency, name, phone, address, then offers 2 slots and books on confirmation. Returns `{ reply }` or `{ reply, booking }`.
 - **Booking store** (`lib/bookings.ts`): in-memory demo store (replace with Supabase/Postgres + RLS for production).
 

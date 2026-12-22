@@ -2,7 +2,7 @@
 
 import { useMaya } from "./MayaProvider";
 
-/** Opt-in voice. Renders nothing on devices without their own speech voices. */
+/** Opt-in voice. Renders nothing until her voice is set up on the server. */
 export default function MayaVoiceButton() {
   const { voice } = useMaya();
   if (!voice.available) return null;
