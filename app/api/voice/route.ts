@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { MAYA_PAUSED } from "@/lib/maya";
 
 /** "Eryn" in the ElevenLabs voice library, chosen by the owner. */
 const VOICE_ID = "kdnRe2koJdOK4Ovxn2DI";
@@ -35,11 +36,12 @@ const fail = (error: string, status: number) =>
 
 /** Lets the page offer "Hear Maya" only when her voice is set up. */
 export async function GET() {
-  return NextResponse.json({ available: Boolean(process.env.ELEVENLABS_API_KEY) }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ available: !MAYA_PAUSED && Boolean(process.env.ELEVENLABS_API_KEY) }, { headers: { "Cache-Control": "no-store" } });
 }
 
 /** Turns one of Maya's replies into speech. The API key never leaves the server. */
 export async function POST(req: NextRequest) {
+  if (MAYA_PAUSED) return fail("Maya is paused.", 503);
   const key = process.env.ELEVENLABS_API_KEY;
   if (!key) return fail("Voice is not set up.", 503);
   if (!sameOrigin(req)) return fail("Forbidden.", 403);

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { saveBooking, BookingInput } from "@/lib/bookings";
+import { MAYA_PAUSED } from "@/lib/maya";
 
 const anthropic = new Anthropic();
 
@@ -97,6 +98,7 @@ function isValidMessages(value: unknown): value is IncomingMessage[] {
 }
 
 export async function POST(req: NextRequest) {
+  if (MAYA_PAUSED) return NextResponse.json({ error: "Maya is paused." }, { status: 503 });
   try {
     const body = await req.json();
     const rawMessages: unknown = body?.messages;
