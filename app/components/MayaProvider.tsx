@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { MAYA_PAUSED } from "@/lib/maya";
 import { useMayaVoice } from "./useMayaVoice";
 
 export type Msg = { role: "user" | "assistant"; content: string };
@@ -53,6 +54,7 @@ export default function MayaProvider({ children }: { children: ReactNode }) {
 
   // She greets the visitor as the page settles, then rests.
   useEffect(() => {
+    if (MAYA_PAUSED) return;
     const t = setTimeout(() => mouthe(GREETING), 900);
     return () => {
       clearTimeout(t);

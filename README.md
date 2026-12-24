@@ -9,6 +9,10 @@ A Next.js site for **Charly's Auto Services (Las Vegas, NV)**, reverse-engineere
 - **Maya intake API** (`app/api/intake/route.ts`): Claude `claude-sonnet-4-6` + tool use (`book_job`). Collects service type, urgency, name, phone, address, then offers 2 slots and books on confirmation. Returns `{ reply }` or `{ reply, booking }`.
 - **Booking store** (`lib/bookings.ts`): in-memory demo store (replace with Supabase/Postgres + RLS for production).
 
+## Pausing Maya
+
+`MAYA_PAUSED` in `lib/maya.ts` turns her chat and voice off or on. Paused, the site and request form stay up and she uses no AI credit.
+
 ## Setup
 
 ```bash

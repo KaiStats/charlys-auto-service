@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import MayaStage from "./components/MayaStage";
 import MayaWidget from "./components/MayaWidget";
+import { MAYA_PAUSED } from "@/lib/maya";
 
 const PHONE_DISPLAY = "(702) 647-1920";
 const PHONE_TEL = "+17026471920";
@@ -239,7 +240,7 @@ export default function Home() {
           <nav className="nav-links" aria-label="Primary">
             <a className="navlink" href="#systems" aria-current={section === "systems" ? "true" : undefined}>Services</a>
             <a className="navlink" href="#process" aria-current={section === "process" ? "true" : undefined}>Process</a>
-            <a className="navlink" href="#maya" aria-current={section === "maya" ? "true" : undefined}>Ask Maya</a>
+            {!MAYA_PAUSED && <a className="navlink" href="#maya" aria-current={section === "maya" ? "true" : undefined}>Ask Maya</a>}
             <a className="navlink" href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
             <a className="btn btn-primary" href="#appointment">Schedule Service <span className="btn-arrow" aria-hidden="true">↗</span></a>
           </nav>
@@ -399,7 +400,7 @@ export default function Home() {
               <div className="process-step">
                 <div className="step-num">01</div>
                 <h3>Tell us what’s happening.</h3>
-                <p>Call, book online, or describe the symptom to Maya. A noise, light, leak, or no-start — start there.</p>
+                <p>Call, book online, {MAYA_PAUSED ? "or describe the symptom in the request form." : "or describe the symptom to Maya."} A noise, light, leak, or no-start — start there.</p>
               </div>
               <div className="process-step">
                 <div className="step-num">02</div>
@@ -549,7 +550,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <MayaWidget />
+      {!MAYA_PAUSED && <MayaWidget />}
 
       <div className="mobile-bar" aria-label="Quick actions">
         <a href={`tel:${PHONE_TEL}`}>Call</a>
