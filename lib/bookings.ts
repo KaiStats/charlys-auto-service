@@ -28,7 +28,7 @@ const TABLE = "service_requests";
 // shortcut: in-memory fallback only for local dev without Supabase env; production fails loudly instead.
 const devBookings: Booking[] = [];
 
-export function supabaseConfig() {
+function supabaseConfig() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   return url && key ? { url: url.replace(/\/$/, ""), key } : null;

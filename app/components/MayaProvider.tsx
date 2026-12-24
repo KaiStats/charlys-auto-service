@@ -85,16 +85,14 @@ export default function MayaProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ messages: next }),
       });
       const data = await res.json().catch(() => ({}));
-      // At the usage limit the server still sends a line for Maya to say, with the shop's number in it.
-      const limited = res.status === 429 && typeof data?.reply === "string";
-      if (!res.ok && !limited) throw new Error("Maya couldn’t answer just then. Your message is back in the box, so you can try again.");
+      if (!res.ok) throw new Error("Maya couldn’t answer just then. Your message is back in the box, so you can try again.");
       const reply =
         typeof data?.reply === "string" && data.reply.trim()
           ? data.reply
           : "Thanks — please call (702) 647-1920 and we’ll help you right away.";
       setMessages([...next, { role: "assistant", content: reply }]);
       if (data?.booking) setRequested(true);
-      if (voiceOn && available && !limited) say(reply);
+      if (voiceOn && available) say(reply);
       else mouthe(reply);
     } catch (err) {
       // Never leave an unanswered message in the history; hand the words back to retry.
